@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>Aeternators | Our Class</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+      --font-nav: Helvetica, Arial, sans-serif;
+      --font-title: 'Archivo Black', sans-serif;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: var(--font-nav);
+      overflow-x: hidden;
+    }
+
+    /* FLOATING NAVBAR */
+    .navbar {
+      width: min(92%, 1320px);
+      height: 82px;
+      margin: 18px auto 0;
+      padding: 0 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.045);
+      border-radius: 15px;
+      box-shadow: 0 9px 28px rgba(0, 0, 0, 0.085);
+      position: sticky;
+      top: 14px;
+      z-index: 100;
+    }
+
+    .logo {
+      width: 51px;
+      height: 51px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid #eeeeee;
+    }
+
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #000;
+      font-family: var(--font-nav);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.65px;
+      text-transform: uppercase;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-links a:hover { opacity: 0.45; }
+
+    .menu-toggle {
+      display: none;
+      border: 0;
+      background: transparent;
+      font-size: 26px;
+      line-height: 1;
+      cursor: pointer;
+      color: #000;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: calc(100svh - 118px);
+      padding: 65px 9% 75px;
+      display: grid;
+      grid-template-columns: 1fr 0.95fr;
+      align-items: center;
+      gap: 58px;
+      overflow: hidden;
+    }
+
+    .hero-text { display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+
+    .hero-text h1 {
+      font-family: var(--font-title);
+      font-size: clamp(48px, 6.5vw, 92px);
+      line-height: 0.98;
+      letter-spacing: -3px;
+      font-weight: 400;
+    }
+
+    .hero-text h1 span { display: block; min-height: 1em; white-space: nowrap; }
+
+    
+    .typing-cursor::after {
+      content: "|";
+      display: inline-block;
+      margin-left: 5px;
+      font-family: Arial, sans-serif;
+      font-weight: 400;
+      animation: cursorBlink 0.75s infinite;
+    }
+
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    
+    .photo-section {
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+      padding: 18px 0;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+
+    .film-track {
+      display: flex;
+      width: max-content;
+      flex-wrap: nowrap;
+      will-change: transform;
+      animation: filmScroll 38s linear infinite;
+      animation-play-state: running;
+    }
+
+    .film-group {
+      display: flex;
+      flex: 0 0 auto;
+      width: max-content;
+      align-items: center;
+      gap: 18px;
+      padding-right: 18px;
+    }
+
+    .photo-card {
+      width: clamp(230px, 27vw, 340px);
+      aspect-ratio: 16 / 10;
+      flex: 0 0 auto;
+      overflow: hidden;
+      border-radius: 7px;
+      background: #eeeeee;
+      box-shadow: 0 7px 22px rgba(0, 0, 0, 0.09);
+      transform: translateY(0);
+      transition: transform 700ms cubic-bezier(.2,.7,.2,1), box-shadow 700ms ease;
+    }
+
+    .photo-card:nth-child(even) { transform: translateY(13px); }
+    .photo-card:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 13px 30px rgba(0, 0, 0, 0.13);
+    }
+
+    .photo-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes filmScroll {
+      from { transform: translate3d(0, 0, 0); }
+      to { transform: translate3d(-50%, 0, 0); }
+    }
+
+
+
+    /* ABOUT US SECTION */
+    .about-section {
+      padding: 65px 9% 90px;
+      scroll-margin-top: 120px;
+    }
+
+    .section-eyebrow {
+      margin-bottom: 18px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: #777;
+    }
+
+    .about-showcase {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 0.82fr 1.18fr;
+      align-items: center;
+      gap: 35px;
+      padding: 35px;
+      overflow: hidden;
+      background: #f7f7f7;
+      border: 1px solid #eeeeee;
+      border-radius: 20px;
+    }
+
+    .about-brand {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 25px 10px;
+    }
+
+    .about-brand img {
+      display: block;
+      width: clamp(125px, 15vw, 190px);
+      height: clamp(125px, 15vw, 190px);
+      object-fit: cover;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,.08);
+      box-shadow: 0 12px 32px rgba(0,0,0,.10);
+    }
+
+    .about-brand h2 {
+      margin-top: 22px;
+      font-family: var(--font-title);
+      font-size: clamp(22px, 3vw, 35px);
+      line-height: 1.1;
+      letter-spacing: -1px;
+    }
+
+    .about-brand p {
+      max-width: 270px;
+      margin-top: 11px;
+      color: #777;
+      font-size: 12px;
+      line-height: 1.7;
+      letter-spacing: .3px;
+    }
+
+    .about-photo-columns {
+      height: 370px;
+      min-width: 0;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 15px;
+      overflow: hidden;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+      mask-image: linear-gradient(to bottom, transparent 0%, #000 9%, #000 91%, transparent 100%);
+    }
+
+    .about-photo-window {
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .about-photo-track {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      will-change: transform;
+    }
+
+    .about-photo-track.down { animation: aboutMoveDown 34s linear infinite; }
+    .about-photo-track.up { animation: aboutMoveUp 34s linear infinite; }
+
+    .about-photo-group {
+      display: flex;
+      flex-direction: column;
+      flex: 0 0 auto;
+      gap: 15px;
+    }
+
+    .about-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border-radius: 9px;
+      background: #e5e5e5;
+      box-shadow: 0 6px 18px rgba(0,0,0,.08);
+    }
+
+    .about-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @keyframes aboutMoveUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(calc(-50% - 7.5px)); }
+    }
+
+    @keyframes aboutMoveDown {
+      from { transform: translateY(calc(-50% - 7.5px)); }
+      to { transform: translateY(0); }
+    }
+
+    .about-info-card {
+      margin-top: 24px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 38px;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 20px;
+      box-shadow: 0 9px 28px rgba(0,0,0,.055);
+    }
+
+    .about-info-block + .about-info-block {
+      border-left: 1px solid #e9e9e9;
+      padding-left: 38px;
+    }
+
+    .about-info-block h3 {
+      margin-bottom: 14px;
+      font-family: var(--font-title);
+      font-size: clamp(19px, 2vw, 25px);
+      font-weight: 400;
+      letter-spacing: -.6px;
+    }
+
+    .about-info-block p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .about-placeholder {
+      color: #999 !important;
+      font-style: italic;
+    }
+
+
+    
+    @media (max-width: 1000px) {
+      .navbar { padding: 0 24px; }
+      .nav-links { gap: 19px; }
+      .nav-links a { font-size: 10px; }
+      .hero { padding: 55px 6% 65px; gap: 32px; }
+      .photo-card { width: clamp(220px, 31vw, 300px); }
+      .about-section { padding-left: 6%; padding-right: 6%; }
+      .about-showcase { gap: 22px; padding: 25px; }
+      .about-photo-columns { height: 330px; }
+      .about-info-card { padding: 29px; gap: 28px; }
+      .about-info-block + .about-info-block { padding-left: 28px; }
+    }
+
+    
+    @media (max-width: 700px) {
+      .navbar {
+        width: 92%;
+        height: 70px;
+        margin-top: 12px;
+        padding: 0 19px;
+        border-radius: 13px;
+        top: 10px;
+      }
+
+      .logo { width: 43px; height: 43px; }
+      .menu-toggle { display: block; }
+
+      .nav-links {
+        position: absolute;
+        top: calc(100% + 10px);
+        left: 0;
+        width: 100%;
+        padding: 23px 22px;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.045);
+        border-radius: 13px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+        display: none;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 22px;
+      }
+
+      .nav-links.active { display: flex; }
+      .nav-links a { font-size: 12px; }
+
+      .hero {
+        min-height: auto;
+        padding: 82px 7% 55px;
+        grid-template-columns: 1fr;
+        gap: 48px;
+      }
+
+      .hero-text h1 { font-size: clamp(40px, 10.5vw, 72px); letter-spacing: -2px; }
+      .photo-section { margin: 0 -7%; width: calc(100% + 14%); padding: 18px 0 25px; }
+      .film-track { animation-duration: 38s; }
+      .film-group { gap: 13px; padding-right: 13px; }
+      .photo-card { width: 76vw; max-width: 330px; border-radius: 6px; }
+
+      .about-section { padding: 45px 7% 65px; scroll-margin-top: 95px; }
+      .about-showcase {
+        grid-template-columns: 1fr;
+        gap: 10px;
+        padding: 22px 17px 18px;
+        border-radius: 16px;
+      }
+      .about-brand { padding: 15px 8px 20px; }
+      .about-brand img { width: 125px; height: 125px; }
+      .about-brand h2 { margin-top: 17px; font-size: 27px; }
+      .about-brand p { margin-top: 8px; }
+      .about-photo-columns { height: 270px; gap: 11px; }
+      .about-photo-track, .about-photo-group { gap: 11px; }
+      .about-photo { border-radius: 7px; }
+      .about-info-card {
+        margin-top: 17px;
+        padding: 25px 22px;
+        grid-template-columns: 1fr;
+        gap: 25px;
+        border-radius: 16px;
+      }
+      .about-info-block + .about-info-block {
+        border-left: 0;
+        border-top: 1px solid #e9e9e9;
+        padding: 24px 0 0;
+      }
+      .about-info-block h3 { margin-bottom: 10px; }
+      .about-info-block p { font-size: 13px; }
+    }
+
+    @media (max-width: 380px) {
+      .hero-text h1 { font-size: 38px; letter-spacing: -1.5px; }
+      .photo-card { width: 79vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      /* Keep the requested gallery and typewriter animations active. */
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">
+      <img src="assets/logo.jpg" alt="Aeternators Logo">
+    </div>
+
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about-us">About Us</a></li>
+      <li><a href="#class-member">Our Class Member</a></li>
+      <li><a href="#kokurikuler">Kokurikuler</a></li>
+      <li><a href="#moments">Moments</a></li>
+    </ul>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-text">
+        <h1 id="heroText" aria-label="introducing, aeternators.">
+          <span id="lineOne"></span>
+          <span id="lineTwo"></span>
+        </h1>
+      </div>
+
+      <div class="photo-section" id="photoSection" aria-label="Class photo gallery">
+        <div class="film-track">
+          <div class="film-group">
+            <div class="photo-card"><img src="assets/foto-1.jpg" alt="Class photo 1"></div>
+            <div class="photo-card"><img src="assets/foto-2.jpg" alt="Class photo 2"></div>
+            <div class="photo-card"><img src="assets/foto-3.jpg" alt="Class photo 3"></div>
+            <div class="photo-card"><img src="assets/foto-4.jpg" alt="Class photo 4"></div>
+          </div>
+          <div class="film-group" aria-hidden="true">
+            <div class="photo-card"><img src="assets/foto-1.jpg" alt=""></div>
+            <div class="photo-card"><img src="assets/foto-2.jpg" alt=""></div>
+            <div class="photo-card"><img src="assets/foto-3.jpg" alt=""></div>
+            <div class="photo-card"><img src="assets/foto-4.jpg" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-section" id="about-us">
+      <p class="section-eyebrow">Get to know us</p>
+
+      <div class="about-showcase">
+        <div class="about-brand">
+          <img src="assets/logo.jpg" alt="Logo Aeternators">
+          <h2>AETERNATORS</h2>
+          <p>A closer look at the people, stories, and memories behind our class.</p>
+        </div>
+
+        <div class="about-photo-columns" aria-label="Moving class photo gallery">
+          <div class="about-photo-window">
+            <div class="about-photo-track down">
+              <div class="about-photo-group">
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt="Aeternators class moment"></div>
+              </div>
+              <div class="about-photo-group" aria-hidden="true">
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt=""></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-photo-window">
+            <div class="about-photo-track up">
+              <div class="about-photo-group">
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt="Aeternators class moment"></div>
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt="Aeternators class moment"></div>
+              </div>
+              <div class="about-photo-group" aria-hidden="true">
+                <div class="about-photo"><img src="assets/foto-4.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-3.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-2.jpg" alt=""></div>
+                <div class="about-photo"><img src="assets/foto-1.jpg" alt=""></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-info-card">
+        <article class="about-info-block">
+          <h3>Class Description</h3>
+          <p class="about-placeholder">Tambahkan deskripsi kelas Aeternators di sini. Ceritakan karakter kelas, kebersamaan, nilai-nilai, dan hal yang membuat kelas ini punya identitas tersendiri.</p>
+        </article>
+        <article class="about-info-block">
+          <h3>Our History</h3>
+          <p class="about-placeholder">Tambahkan sejarah Aeternators di sini. Kamu bisa menceritakan awal terbentuknya kelas, perjalanan dari tahun ke tahun, momen penting, dan kenangan yang ingin terus diingat.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* MOBILE NAVIGATION */
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = navLinks.classList.toggle("active");
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    navLinks.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("active");
+        menuToggle.textContent = "☰";
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
+    });
+
+    /* REPEATING TYPEWRITER ANIMATION */
+    const lineOne = document.getElementById("lineOne");
+    const lineTwo = document.getElementById("lineTwo");
+    const heroText = document.getElementById("heroText");
+
+    const firstText = "introducing,";
+    const secondText = "aeternators.";
+
+    const wait = (ms) => new Promise(resolve => setTimeout(resolve, ms));
+
+    async function typeText(element, text, speed) {
+      for (const character of text) {
+        element.textContent += character;
+        await wait(speed);
+      }
+    }
+
+    async function eraseText(element, speed) {
+      while (element.textContent.length > 0) {
+        element.textContent = element.textContent.slice(0, -1);
+        await wait(speed);
+      }
+    }
+
+    async function runTypewriter() {
+      while (true) {
+        lineOne.textContent = "";
+        lineTwo.textContent = "";
+
+        // Cursor follows "introducing," while the first line is typed.
+        lineOne.classList.add("typing-cursor");
+        await typeText(lineOne, firstText, 70);
+        await wait(180);
+
+        // Move the cursor to the second line, immediately before typing it.
+        lineOne.classList.remove("typing-cursor");
+        lineTwo.classList.add("typing-cursor");
+        await typeText(lineTwo, secondText, 70);
+
+        // Keep the cursor beside "aeternators." while the headline pauses.
+        await wait(1150);
+
+        // The cursor follows the word as it is erased.
+        await eraseText(lineTwo, 35);
+        lineTwo.classList.remove("typing-cursor");
+        await wait(120);
+
+        lineOne.classList.add("typing-cursor");
+        await eraseText(lineOne, 35);
+        lineOne.classList.remove("typing-cursor");
+
+        await wait(650);
+      }
+    }
+
+    runTypewriter();
+
+    /* FILM STRIP: seamless duplicated track, moving continuously. */
+    const filmTrack = document.querySelector(".film-track");
+    filmTrack.style.animationPlayState = "running";
+
+
+  </script>
+</body>
+</html>
