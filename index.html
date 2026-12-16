@@ -111,7 +111,7 @@
 
     .hero-text h1 span { display: block; min-height: 1em; white-space: nowrap; }
 
-    
+    /* Cursor stays attached to the line currently being typed. */
     .typing-cursor::after {
       content: "|";
       display: inline-block;
@@ -126,7 +126,7 @@
       50%, 100% { opacity: 0; }
     }
 
-    
+    /* HORIZONTAL FILM STRIP */
     .photo-section {
       width: 100%;
       position: relative;
@@ -348,7 +348,110 @@
     }
 
 
-    
+
+
+    /* OUR CLASS MEMBER */
+    .members-section {
+      padding: 35px 9% 100px;
+      scroll-margin-top: 120px;
+    }
+
+    .members-heading { margin-bottom: 30px; }
+
+    .members-heading h2 {
+      font-family: var(--font-title);
+      font-size: clamp(28px, 4vw, 43px);
+      line-height: 1.1;
+      letter-spacing: -1.2px;
+      font-weight: 400;
+    }
+
+    .members-heading p {
+      margin-top: 10px;
+      color: #777;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .teacher-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 34px;
+    }
+
+    .member-card {
+      min-width: 0;
+      padding: 13px 13px 17px;
+      background: #fff;
+      border: 1px solid #ededed;
+      border-radius: 13px;
+      box-shadow: 0 7px 22px rgba(0,0,0,.045);
+      text-align: center;
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 13px 28px rgba(0,0,0,.09);
+    }
+
+    .teacher-card { width: min(100%, 235px); }
+
+    .member-photo {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #eeeeee, #f8f8f8);
+      color: #999;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    .member-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .member-card h3 {
+      margin-top: 13px;
+      font-family: var(--font-nav);
+      font-size: 12px;
+      line-height: 1.4;
+      font-weight: 800;
+      letter-spacing: .55px;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .member-role {
+      display: block;
+      margin-top: 5px;
+      color: #888;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .student-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* 36 students fill nine rows; the final two sit in columns 2 and 3. */
+    .student-grid .member-card:nth-child(37) { grid-column: 2; }
+    .student-grid .member-card:nth-child(38) { grid-column: 3; }
+
+
+    /* TABLET */
     @media (max-width: 1000px) {
       .navbar { padding: 0 24px; }
       .nav-links { gap: 19px; }
@@ -360,9 +463,13 @@
       .about-photo-columns { height: 330px; }
       .about-info-card { padding: 29px; gap: 28px; }
       .about-info-block + .about-info-block { padding-left: 28px; }
+      .members-section { padding-left: 6%; padding-right: 6%; }
+      .student-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 17px; }
+      .student-grid .member-card:nth-child(37),
+      .student-grid .member-card:nth-child(38) { grid-column: auto; }
     }
 
-    
+    /* MOBILE */
     @media (max-width: 700px) {
       .navbar {
         width: 92%;
@@ -436,6 +543,13 @@
       }
       .about-info-block h3 { margin-bottom: 10px; }
       .about-info-block p { font-size: 13px; }
+      .members-section { padding: 25px 7% 70px; scroll-margin-top: 95px; }
+      .members-heading { margin-bottom: 23px; }
+      .student-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+      .member-card { padding: 9px 9px 13px; border-radius: 10px; }
+      .teacher-card { width: min(68%, 220px); }
+      .member-card h3 { font-size: 10px; }
+      .member-role { font-size: 8px; }
     }
 
     @media (max-width: 380px) {
@@ -493,6 +607,7 @@
       </div>
     </section>
 
+    <!-- ABOUT US -->
     <section class="about-section" id="about-us">
       <p class="section-eyebrow">Get to know us</p>
 
@@ -548,6 +663,180 @@
         <article class="about-info-block">
           <h3>Our History</h3>
           <p class="about-placeholder">Tambahkan sejarah Aeternators di sini. Kamu bisa menceritakan awal terbentuknya kelas, perjalanan dari tahun ke tahun, momen penting, dan kenangan yang ingin terus diingat.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- OUR CLASS MEMBER -->
+    <section class="members-section" id="class-member">
+      <div class="members-heading">
+        <p class="section-eyebrow">The people behind the memories</p>
+        <h2>OUR CLASS MEMBER</h2>
+        <p>Meet the people who make Aeternators what it is.</p>
+      </div>
+
+      <!-- HOMEROOM TEACHER: replace ADD PHOTO with an img when the portrait is ready. -->
+      <div class="teacher-wrap">
+        <article class="member-card teacher-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>HOMEROOM TEACHER</h3>
+          <span class="member-role">Our Teacher</span>
+        </article>
+      </div>
+
+      <!-- 38 STUDENTS: the final two cards are centered in columns 2 and 3 on desktop. -->
+      <div class="student-grid">
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 01</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 02</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 03</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 04</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 05</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 06</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 07</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 08</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 09</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 10</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 11</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 12</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 13</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 14</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 15</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 16</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 17</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 18</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 19</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 20</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 21</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 22</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 23</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 24</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 25</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 26</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 27</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 28</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 29</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 30</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 31</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 32</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 33</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 34</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 35</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 36</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 37</h3>
+        </article>
+        <article class="member-card">
+          <div class="member-photo"><span>ADD PHOTO</span></div>
+          <h3>STUDENT 38</h3>
         </article>
       </div>
     </section>
